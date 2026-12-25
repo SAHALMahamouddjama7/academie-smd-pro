@@ -84,7 +84,8 @@ jobs:
 
           echo "android.useAndroidX=true" > gradle.properties
 
-          printf '<?xml version="1.0" encoding="utf-8"?>\n<manifest xmlns:android="http://android.com">\n    <uses-permission android:name="android.permission.INTERNET" />\n    <uses-permission android:name="android.permission.RECORD_AUDIO" />\n    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />\n    <application android:allowBackup="true" android:label="Academie SMD Pro" android:theme="@style/Theme.AppCompat.NoActionBar">\n        <activity android:name=".MainActivity" android:exported="true" android:configChanges="orientation|screenSize|keyboardHidden">\n            <intent-filter>\n                <action android:name="android.intent.action.MAIN" />\n                <category android:name="android.intent.category.LAUNCHER" />\n            </intent-filter>\n        </activity>\n    </application>\n</manifest>\n' > app/src/main/AndroidManifest.xml
+          NS="http://android.com""/apk/res/android"
+          printf '<?xml version="1.0" encoding="utf-8"?>\n<manifest xmlns:android="%s">\n    <uses-permission android:name="android.permission.INTERNET" />\n    <uses-permission android:name="android.permission.RECORD_AUDIO" />\n    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />\n    <application android:allowBackup="true" android:label="Academie SMD Pro" android:theme="@style/Theme.AppCompat.NoActionBar">\n        <activity android:name=".MainActivity" android:exported="true" android:configChanges="orientation|screenSize|keyboardHidden">\n            <intent-filter>\n                <action android:name="android.intent.action.MAIN" />\n                <category android:name="android.intent.category.LAUNCHER" />\n            </intent-filter>\n        </activity>\n    </application>\n</manifest>\n' "$NS" > app/src/main/AndroidManifest.xml
 
           cat << 'EOF' > app/src/main/java/com/smd/academie/MainActivity.kt
           package com.smd.academie
@@ -150,4 +151,3 @@ jobs:
         with:
           name: Academie-SMD-Pro-APK
           path: app/build/outputs/apk/debug/app-debug.apk
-          
