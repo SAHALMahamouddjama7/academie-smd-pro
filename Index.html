@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ACADÉMIE SMD PRO D’AMÉLIORATION — Comptabilité, anglais et islam</title>
+<style>
+:root{--navy:#10243a;--blue:#1769e0;--cyan:#17b8b0;--green:#16834a;--red:#c8333d;--ink:#243447;--muted:#64748b;--bg:#f3f6fb;--card:#fff;--line:#dce4ef}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Arial,Helvetica,sans-serif}
+header{background:linear-gradient(120deg,#0b1b2c,#123b55);color:white;padding:26px max(20px,calc((100% - 1180px)/2))}
+header h1{margin:0;font-size:clamp(23px,4vw,34px)}header p{margin:6px 0 0;color:#d4e5f3}
+.wrap{max-width:1180px;margin:22px auto;padding:0 16px}.topline{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:16px}
+.pill{background:#e5f1ff;color:#1452a0;border-radius:30px;padding:7px 12px;font-weight:bold;font-size:13px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}nav button,.btn{border:0;border-radius:10px;padding:11px 15px;background:var(--blue);color:white;font-weight:bold;cursor:pointer}
+nav button{background:#e5ebf3;color:#294158}nav button.active{background:var(--navy);color:white}
+button:disabled{opacity:.45;cursor:not-allowed}.btn.secondary{background:#e8eef6;color:#253b52}.btn.green{background:var(--green)}.btn.red{background:var(--red)}
+.panel{display:none}.panel.active{display:block}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:14px 0;box-shadow:0 5px 18px #10243a0a}
+h2{margin:0 0 12px;color:var(--navy);font-size:23px}h3{color:#173b5b;margin:15px 0 6px}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:13px}
+.stat{background:#f5f9ff;border-radius:12px;padding:14px}.stat strong{display:block;font-size:25px;color:var(--navy)}
+input,select,textarea{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:9px;font:inherit;margin:5px 0 12px;background:white}
+label{font-weight:bold;font-size:14px}.question{padding:14px;border:1px solid var(--line);border-radius:12px;margin:10px 0;background:#fbfdff}
+.question input{margin:7px 0 0}.result{font-weight:bold;margin-top:8px}.correct{border-color:#39a66a!important;background:#effbf3!important}.wrong{border-color:#e35c65!important;background:#fff1f1!important}
+.progress{height:10px;background:#e4eaf2;border-radius:20px;overflow:hidden}.progress span{display:block;height:100%;background:var(--cyan);width:0}
+.lock{padding:15px;border-radius:12px;background:#fff6e7;color:#875a0c}.hidden{display:none!important}.word{font-size:25px;font-weight:bold;letter-spacing:1px;color:#143b5c}
+table{border-collapse:collapse;width:100%;margin:10px 0}td,th{border:1px solid var(--line);padding:9px;text-align:left}th{background:#edf3fa}
+.small{font-size:13px}.dhikr-count{font-size:34px;font-weight:bold;color:var(--navy);text-align:center}.counter{text-align:center;padding:14px;border:1px solid var(--line);border-radius:13px}
+footer{text-align:center;color:var(--muted);padding:25px;font-size:13px}
+@media(max-width:600px){header{padding:22px 16px}.card{padding:15px}nav button{flex:1 1 42%}}
+
+/* THEME NOIR ET BLANC */
+:root{color-scheme:dark;--navy:#ffffff;--blue:#ffffff;--cyan:#ffffff;--green:#ffffff;--red:#ffffff;--ink:#f5f5f5;--muted:#b8b8b8;--bg:#050505;--card:#111111;--line:#383838}
+html,body{background:#050505!important;color:#f5f5f5!important}
+body{background:linear-gradient(135deg,#000000,#111111 55%,#050505)!important}
+header{background:#000!important;color:#fff!important;border-bottom:1px solid #444}
+header p,.muted,footer{color:#bdbdbd!important}
+.pill{background:#181818!important;color:#fff!important;border:1px solid #555}
+nav button,nav button.active,.btn,.btn.secondary,.btn.green,.btn.red{background:#222!important;color:#fff!important;border:1px solid #666!important}
+button{color:#fff}
+.card,.question,.counter,.stat{background:#111!important;color:#f5f5f5!important;border:1px solid #3b3b3b!important;box-shadow:none!important}
+h2,h3,.stat strong,.word,.dhikr-count{color:#fff!important}
+input,select,textarea{background:#080808!important;color:#fff!important;border:1px solid #666!important}
+input::placeholder,textarea::placeholder{color:#aaa!important}
+.progress{background:#333!important}.progress span{background:#fff!important}
+.lock{background:#191919!important;color:#eee!important;border:1px solid #555}
+table,td,th{background:#101010!important;color:#fff!important;border-color:#444!important}
+th{background:#242424!important}
+.correct,.wrong{background:#171717!important;color:#fff!important;border-color:#aaa!important}
+.result{color:#fff!important}
+@media(prefers-color-scheme:light){html,body{background:#050505!important;color:#f5f5f5!important}}
+
+
+.prayer-panel{display:grid;grid-template-columns:minmax(180px,.8fr) minmax(280px,1.4fr);gap:16px;align-items:center;padding:18px;border:1px solid #555;border-radius:14px;background:#080808;color:#fff;margin-top:14px}.prayer-panel h3{color:#fff;margin:7px 0}.prayer-clock{font-size:clamp(30px,4vw,42px);font-weight:800;letter-spacing:2px;color:#fff;font-variant-numeric:tabular-nums}.prayer-list{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.prayer-time{display:flex;flex-direction:column;gap:5px;align-items:center;padding:12px 5px;border:1px solid #555;border-radius:10px;background:#151515}.prayer-time b{font-size:12px;color:#ddd}.prayer-time span{font-size:18px;font-weight:800;color:#fff;font-variant-numeric:tabular-nums}.prayer-time.active{background:#fff;color:#000;border-color:#fff}.prayer-time.active b,.prayer-time.active span{color:#000}.dashboard-prayer{grid-template-columns:.7fr 1.5fr;margin:14px 0}.compact .prayer-time{padding:9px 3px}@media(max-width:650px){.prayer-panel,.dashboard-prayer{grid-template-columns:1fr}.prayer-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+
+/* THEME BLEU LUMINEUX — inspiration affiche universitaire */
+:root{
+  color-scheme:dark;
+  --navy:#dff7ff;--blue:#159bd0;--cyan:#65eaff;--green:#8de9ff;
+  --red:#ff9d6b;--ink:#eefaff;--muted:#b7d8e8;--bg:#061b31;
+  --card:#0b2b46;--line:#286184;
+}
+html,body{
+  background:#061b31!important;color:#eefaff!important;
+}
+body{
+  background:
+    radial-gradient(ellipse at 18% 8%,rgba(46,190,231,.32),transparent 38%),
+    radial-gradient(ellipse at 85% 35%,rgba(18,112,177,.28),transparent 42%),
+    linear-gradient(125deg,#073a5a 0%,#0b2e4b 42%,#06182d 100%)!important;
+  min-height:100vh;
+}
+header{
+  background:
+    radial-gradient(circle at 18% 50%,rgba(89,226,255,.22),transparent 28%),
+    linear-gradient(115deg,#08749c 0%,#075078 42%,#09233f 100%)!important;
+  border-bottom:1px solid #48c9ed;
+  box-shadow:0 8px 30px rgba(0,0,0,.28),0 0 24px rgba(50,202,245,.16);
+}
+header h1{color:#fff;text-shadow:0 0 16px rgba(93,224,255,.45)}
+header p,.muted,footer{color:#c1e2f0!important}
+.pill{
+  background:rgba(8,64,96,.85)!important;color:#e9fbff!important;
+  border:1px solid #3ca9d0;box-shadow:0 0 13px rgba(59,203,244,.12)
+}
+nav button,nav button.active,.btn,.btn.secondary,.btn.green,.btn.red{
+  background:linear-gradient(135deg,#087eae,#07517e)!important;
+  color:#fff!important;border:1px solid #57d8f5!important;
+  box-shadow:0 0 12px rgba(50,202,245,.22),inset 0 1px 0 rgba(255,255,255,.15);
+  transition:transform .16s ease,box-shadow .16s ease,filter .16s ease;
+}
+nav button.active,.btn:hover,nav button:hover{
+  background:linear-gradient(135deg,#20bce5,#0876b5)!important;
+  box-shadow:0 0 9px #6deaff,0 0 24px rgba(57,204,255,.5)!important;
+  filter:brightness(1.12)
+}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
+  outline:2px solid #8af0ff;outline-offset:3px;
+  box-shadow:0 0 0 4px rgba(83,218,255,.2)
+}
+.card,.question,.counter,.stat{
+  background:linear-gradient(145deg,rgba(13,57,86,.96),rgba(7,34,58,.98))!important;
+  color:#eefaff!important;border:1px solid #28678c!important;
+  box-shadow:0 8px 24px rgba(0,0,0,.2),0 0 18px rgba(37,170,220,.08)!important;
+}
+h2,h3,.stat strong,.word,.dhikr-count{color:#f1fbff!important}
+input,select,textarea{
+  background:#061f36!important;color:#fff!important;border:1px solid #36799e!important;
+}
+input::placeholder,textarea::placeholder{color:#a8cbdc!important}
+.progress{background:#123d5b!important;box-shadow:inset 0 1px 3px #03101c}
+.progress span{
+  background:linear-gradient(90deg,#26a9df,#8af0ff)!important;
+  box-shadow:0 0 12px rgba(91,225,255,.65)
+}
+.lock{background:#173d58!important;color:#eafaff!important;border:1px solid #3986aa}
+table,td,th{background:#09243c!important;color:#eefaff!important;border-color:#286184!important}
+th{background:#10466a!important}
+.correct{background:rgba(28,111,121,.35)!important;border-color:#69e6e8!important}
+.wrong{background:rgba(125,62,48,.35)!important;border-color:#ffad85!important}
+.result{color:#eafaff!important}
+.prayer-panel{
+  background:
+    radial-gradient(circle at 20% 35%,rgba(81,222,255,.22),transparent 35%),
+    linear-gradient(120deg,#07547b,#092b4b 65%,#071c34)!important;
+  border:1px solid #45c9ed!important;
+  box-shadow:0 0 22px rgba(52,194,238,.2),inset 0 0 24px rgba(53,184,225,.08)!important;
+}
+.prayer-clock{color:#83edff!important;text-shadow:0 0 18px rgba(87,226,255,.65)}
+.prayer-time{
+  background:rgba(5,30,52,.8)!important;border:1px solid #327da2!important;
+  box-shadow:inset 0 0 12px rgba(61,187,226,.08)
+}
+.prayer-time b,.prayer-time span{color:#eafaff!important}
+.prayer-time.active{
+  background:linear-gradient(135deg,#55dff3,#1688bd)!important;
+  border-color:#b2f7ff!important;box-shadow:0 0 18px rgba(95,230,255,.65)!important
+}
+.prayer-time.active b,.prayer-time.active span{color:#04233a!important}
+@media(prefers-color-scheme:light){
+  html,body{background:#061b31!important;color:#eefaff!important}
+}
+@media(max-width:650px){
+  .card{box-shadow:0 5px 18px rgba(0,0,0,.22),0 0 12px rgba(37,170,220,.08)!important}
+}
+
+</style>
+</head>
+<body>
+<header><h1>ACADÉMIE SMD PRO D’AMÉLIORATION</h1><p>Comptabilité financière • Audit • Anglais • Conjugaison • Pratique islamique</p></header>
+<div class="wrap">
+<div class="topline"><span class="pill" id="todayLabel">Votre programme du jour</span><span class="pill" id="weekLabel">Semaine en cours</span></div>
+<nav>
+<button class="active" data-tab="home">Tableau de bord</button><button data-tab="accounting">Cours comptabilité & audit</button><button data-tab="english">Cours d’anglais</button><button data-tab="practice">Exercices quotidiens</button><button data-tab="islam">Islam & adhkâr</button><button data-tab="history">Historique</button>
+</nav>
+
+<section class="panel active" id="home">
+<div class="card"><h2>Bienvenue dans votre programme</h2><p>Avancez étape par étape. Les exercices de comptabilité et d’anglais se renouvellent selon la date. Les résultats et les compteurs sont conservés sur cet appareil.</p>
+<div class="grid">
+<div class="stat"><span class="muted">Progression des exercices</span><strong id="dailyPct">0 %</strong><div class="progress"><span id="dailyBar"></span></div></div>
+<div class="stat"><span class="muted">Comptabilité & audit</span><strong id="accPct">0 %</strong><div class="progress"><span id="accBar"></span></div></div>
+<div class="stat"><span class="muted">Anglais</span><strong id="engPct">0 %</strong><div class="progress"><span id="engBar"></span></div></div>
+<div class="stat"><span class="muted">Lecture du Coran aujourd’hui</span><strong id="quranStatus">À faire</strong></div>
+</div>
+<div class="prayer-panel dashboard-prayer"><div><span class="muted">PROCHAINE PRIÈRE · DJIBOUTI</span><h3 id="dashNextPrayerName">Calcul en cours…</h3><div id="dashPrayerCountdown" class="prayer-clock">--:--:--</div><span class="muted small">Temps restant</span></div><div class="prayer-list compact" id="dashPrayerTimes"><div class="prayer-time"><b>Fajr</b><span>05:08</span></div><div class="prayer-time"><b>Dhuhr</b><span>12:08</span></div><div class="prayer-time"><b>Asr</b><span>15:24</span></div><div class="prayer-time"><b>Maghrib</b><span>17:52</span></div><div class="prayer-time"><b>Isha</b><span>19:02</span></div></div></div>
+</div>
+<div class="card"><h2>Ordre de validation</h2><p>Pour la partie comptabilité, l’exercice 2 reste verrouillé tant que l’exercice 1 n’est pas validé à 100 %. L’exercice 3 reste verrouillé tant que l’exercice 2 n’est pas validé à 100 %. La même logique s’applique aux exercices d’anglais.</p><p class="muted small">Les réponses sont corrigées automatiquement pour les exercices écrits. La reconnaissance de la prononciation dépend du navigateur et du microphone ; elle ne remplace pas l’évaluation d’un professeur natif.</p></div>
+</section>
+
+<section class="panel" id="accounting">
+<div class="card"><h2>Cours de comptabilité financière et d’audit</h2><p>Un cours progressif en français. Les mots anglais importants sont indiqués à côté de leur équivalent français. Les traductions ci-dessous sont des repères : selon le pays et le contexte comptable, certains termes peuvent varier.</p>
+<h3>1. Comprendre la comptabilité financière</h3><p>La <b>comptabilité financière (Financial Accounting)</b> consiste à enregistrer, classer et présenter les opérations d’une entreprise. Elle permet de savoir ce que l’entreprise possède, ce qu’elle doit, si elle réalise un bénéfice et comment évolue sa trésorerie.</p>
+<p>Une opération doit être appuyée par une pièce justificative : facture (invoice), reçu (receipt), relevé bancaire (bank statement), contrat (contract) ou bulletin de paie (payslip).</p>
+<h3>2. Le vocabulaire essentiel</h3>
+<table><tr><th>Français</th><th>Anglais</th><th>Explication simple</th></tr>
+<tr><td>Actif</td><td>Assets</td><td>Ressources contrôlées par l’entreprise : argent, stocks, matériel, créances.</td></tr>
+<tr><td>Passif</td><td>Liabilities</td><td>Dettes et obligations envers les tiers.</td></tr>
+<tr><td>Capitaux propres</td><td>Equity</td><td>Part revenant aux propriétaires après déduction des dettes.</td></tr>
+<tr><td>Bilan</td><td>Balance Sheet / Statement of Financial Position</td><td>Photographie du patrimoine à une date précise.</td></tr>
+<tr><td>Compte de résultat</td><td>Income Statement / Profit and Loss Statement</td><td>État qui regroupe les produits (revenue/income) et les charges (expenses) d’une période pour calculer le résultat.</td></tr>
+<tr><td>Produits</td><td>Revenue / Income</td><td>Sommes gagnées grâce à l’activité ou à d’autres opérations.</td></tr>
+<tr><td>Charges</td><td>Expenses</td><td>Coûts engagés pour faire fonctionner l’entreprise.</td></tr>
+<tr><td>Bénéfice</td><td>Profit</td><td>Résultat positif lorsque les produits dépassent les charges.</td></tr>
+<tr><td>Perte</td><td>Loss</td><td>Résultat négatif lorsque les charges dépassent les produits.</td></tr>
+<tr><td>Trésorerie</td><td>Cash / Cash position</td><td>Argent disponible en caisse et en banque.</td></tr>
+<tr><td>Relevé bancaire</td><td>Bank statement</td><td>Document fourni par la banque qui présente les mouvements du compte.</td></tr>
+<tr><td>Créance client</td><td>Accounts receivable</td><td>Somme qu’un client doit encore payer à l’entreprise.</td></tr>
+<tr><td>Dette fournisseur</td><td>Accounts payable</td><td>Somme que l’entreprise doit à un fournisseur.</td></tr>
+<tr><td>Stock</td><td>Inventory / Stock</td><td>Biens détenus pour être vendus ou utilisés dans la production.</td></tr>
+<tr><td>Immobilisation</td><td>Fixed asset / Non-current asset</td><td>Bien utilisé durablement : véhicule, bâtiment, machine.</td></tr>
+<tr><td>Amortissement</td><td>Depreciation</td><td>Répartition du coût d’une immobilisation sur sa durée d’utilisation.</td></tr>
+<tr><td>Facture</td><td>Invoice</td><td>Document qui détaille une vente ou une prestation à payer.</td></tr>
+<tr><td>Écriture comptable</td><td>Journal entry</td><td>Enregistrement d’une opération au débit et au crédit.</td></tr>
+<tr><td>Grand livre</td><td>General ledger</td><td>Ensemble des comptes qui regroupent les écritures par catégorie.</td></tr>
+<tr><td>Balance comptable</td><td>Trial balance</td><td>Liste des comptes et de leurs soldes pour contrôler les totaux débit/crédit.</td></tr>
+<tr><td>Débit</td><td>Debit</td><td>Colonne gauche d’un compte ; son effet dépend de la nature du compte.</td></tr>
+<tr><td>Crédit</td><td>Credit</td><td>Colonne droite d’un compte ; son effet dépend de la nature du compte.</td></tr>
+<tr><td>Rapprochement bancaire</td><td>Bank reconciliation</td><td>Comparaison du compte banque en comptabilité avec le relevé bancaire.</td></tr>
+<tr><td>TVA</td><td>VAT (Value Added Tax)</td><td>Taxe sur la valeur ajoutée, selon la législation applicable.</td></tr>
+<tr><td>Provision</td><td>Provision</td><td>Montant comptabilisé pour un risque ou une charge probable répondant aux règles applicables.</td></tr>
+</table>
+<h3>3. L’équation comptable</h3><p><b>Actif = Passif + Capitaux propres.</b> Chaque opération doit respecter l’équilibre des écritures : total des débits = total des crédits. Exemple : l’entreprise dépose 5 000 unités monétaires à la banque. Le compte Banque augmente et le compte Caisse diminue si l’argent vient de la caisse.</p>
+<h3>4. Les états financiers</h3><p>Le bilan décrit la situation à une date. Le compte de résultat mesure la performance sur une période. Le tableau des flux de trésorerie (Cash Flow Statement) explique les entrées et sorties d’argent liées aux activités opérationnelles, d’investissement et de financement. Les notes annexes (Notes to the Financial Statements) apportent des précisions.</p>
+<h3>5. Introduction à l’audit</h3><p>L’<b>audit financier (Financial Audit)</b> est un examen indépendant des états financiers et des éléments qui les justifient. L’auditeur cherche à obtenir des éléments probants (Audit Evidence) afin de conclure si les états financiers sont exempts d’anomalies significatives (Material Misstatements).</p>
+<table><tr><th>Terme</th><th>Anglais</th><th>Définition</th></tr><tr><td>Risque d’audit</td><td>Audit Risk</td><td>Risque que l’auditeur exprime une opinion inappropriée.</td></tr><tr><td>Contrôle interne</td><td>Internal Control</td><td>Procédures qui aident à protéger les actifs et fiabiliser les informations.</td></tr><tr><td>Échantillonnage</td><td>Sampling</td><td>Vérification d’une sélection d’éléments plutôt que de tous les éléments.</td></tr><tr><td>Confirmation externe</td><td>External Confirmation</td><td>Réponse directe d’un tiers, par exemple une banque ou un client.</td></tr><tr><td>Opinion d’audit</td><td>Audit Opinion</td><td>Conclusion formelle de l’auditeur sur les états financiers.</td></tr><tr><td>Anomalie significative</td><td>Material Misstatement</td><td>Erreur ou omission susceptible d’influencer les décisions des utilisateurs.</td></tr></table>
+<h3>6. Méthode de travail de l’auditeur</h3><p>Il comprend l’activité et son environnement, identifie les risques, évalue les contrôles, réalise des tests, rassemble des preuves et documente ses conclusions dans les dossiers de travail (Working Papers). Il doit rester indépendant, objectif et respecter la confidentialité.</p>
+<h3>7. Petit exemple de compte de résultat</h3><p>Une entreprise réalise 12 000 de ventes. Ses charges sont : salaires 4 000, loyer 1 000, transport 500 et électricité 300. Total des charges : 5 800. Résultat simplifié : 12 000 − 5 800 = <b>6 200 de bénéfice</b>, avant impôts et autres éléments éventuels.</p>
+</div></section>
+
+<section class="panel" id="english">
+<div class="card"><h2>Anglais : vocabulaire de la vie quotidienne</h2><p>Apprenez des mots utiles dans les conversations, la santé, le bonheur, l’amour et les objectifs. Les traductions sont données en français.</p>
+
+<div class="card"><h2>Grand vocabulaire anglais–français : 120 mots supplémentaires</h2>
+<p>Cette liste complète les premiers mots du cours. Apprends-en quelques-uns chaque jour, puis utilise les exercices pour vérifier tes connaissances.</p>
+<table><tr><th>Anglais</th><th>Français</th></tr><tr><td>Morning</td><td>Matin</td></tr><tr><td>Evening</td><td>Soir</td></tr><tr><td>Night</td><td>Nuit</td></tr><tr><td>Today</td><td>Aujourd’hui</td></tr><tr><td>Yesterday</td><td>Hier</td></tr><tr><td>Week</td><td>Semaine</td></tr><tr><td>Month</td><td>Mois</td></tr><tr><td>Year</td><td>Année</td></tr><tr><td>Always</td><td>Toujours</td></tr><tr><td>Sometimes</td><td>Parfois</td></tr><tr><td>Water</td><td>Eau</td></tr><tr><td>Food</td><td>Nourriture</td></tr><tr><td>Breakfast</td><td>Petit-déjeuner</td></tr><tr><td>Lunch</td><td>Déjeuner</td></tr><tr><td>Dinner</td><td>Dîner</td></tr><tr><td>Bread</td><td>Pain</td></tr><tr><td>Rice</td><td>Riz</td></tr><tr><td>Fruit</td><td>Fruit</td></tr><tr><td>Vegetables</td><td>Légumes</td></tr><tr><td>Thirsty</td><td>Assoiffé</td></tr><tr><td>Family</td><td>Famille</td></tr><tr><td>Father</td><td>Père</td></tr><tr><td>Mother</td><td>Mère</td></tr><tr><td>Brother</td><td>Frère</td></tr><tr><td>Sister</td><td>Sœur</td></tr><tr><td>Husband</td><td>Mari</td></tr><tr><td>Wife</td><td>Épouse</td></tr><tr><td>Child</td><td>Enfant</td></tr><tr><td>Neighbor</td><td>Voisin</td></tr><tr><td>Guest</td><td>Invité</td></tr><tr><td>House</td><td>Maison</td></tr><tr><td>Room</td><td>Chambre</td></tr><tr><td>Kitchen</td><td>Cuisine</td></tr><tr><td>Door</td><td>Porte</td></tr><tr><td>Window</td><td>Fenêtre</td></tr><tr><td>Street</td><td>Rue</td></tr><tr><td>City</td><td>Ville</td></tr><tr><td>Market</td><td>Marché</td></tr><tr><td>Shop</td><td>Magasin</td></tr><tr><td>School</td><td>École</td></tr><tr><td>Book</td><td>Livre</td></tr><tr><td>Pen</td><td>Stylo</td></tr><tr><td>Paper</td><td>Papier</td></tr><tr><td>Lesson</td><td>Leçon</td></tr><tr><td>Teacher</td><td>Enseignant</td></tr><tr><td>Student</td><td>Étudiant</td></tr><tr><td>Question</td><td>Question</td></tr><tr><td>Answer</td><td>Réponse</td></tr><tr><td>Knowledge</td><td>Connaissance</td></tr><tr><td>Practice</td><td>Pratique</td></tr><tr><td>Job</td><td>Emploi</td></tr><tr><td>Office</td><td>Bureau</td></tr><tr><td>Meeting</td><td>Réunion</td></tr><tr><td>Company</td><td>Entreprise</td></tr><tr><td>Manager</td><td>Responsable</td></tr><tr><td>Employee</td><td>Employé</td></tr><tr><td>Salary</td><td>Salaire</td></tr><tr><td>Invoice</td><td>Facture</td></tr><tr><td>Receipt</td><td>Reçu</td></tr><tr><td>Customer</td><td>Client</td></tr><tr><td>Money</td><td>Argent</td></tr><tr><td>Price</td><td>Prix</td></tr><tr><td>Cost</td><td>Coût</td></tr><tr><td>Payment</td><td>Paiement</td></tr><tr><td>Savings</td><td>Économies</td></tr><tr><td>Bank</td><td>Banque</td></tr><tr><td>Account</td><td>Compte</td></tr><tr><td>Cash</td><td>Espèces</td></tr><tr><td>Debt</td><td>Dette</td></tr><tr><td>Profit</td><td>Bénéfice</td></tr><tr><td>Pain</td><td>Douleur</td></tr><tr><td>Fever</td><td>Fièvre</td></tr><tr><td>Cough</td><td>Toux</td></tr><tr><td>Medicine</td><td>Médicament</td></tr><tr><td>Nurse</td><td>Infirmier</td></tr><tr><td>Patient</td><td>Patient</td></tr><tr><td>Healthy</td><td>En bonne santé</td></tr><tr><td>Tired</td><td>Fatigué</td></tr><tr><td>Strong</td><td>Fort</td></tr><tr><td>Sleep</td><td>Dormir</td></tr><tr><td>Happy</td><td>Heureux</td></tr><tr><td>Sad</td><td>Triste</td></tr><tr><td>Angry</td><td>En colère</td></tr><tr><td>Afraid</td><td>Effrayé</td></tr><tr><td>Peaceful</td><td>Paisible</td></tr><tr><td>Grateful</td><td>Reconnaissant</td></tr><tr><td>Respect</td><td>Respect</td></tr><tr><td>Trust</td><td>Confiance</td></tr><tr><td>Courage</td><td>Courage</td></tr><tr><td>Patience</td><td>Patience</td></tr><tr><td>Love</td><td>Amour</td></tr><tr><td>Heart</td><td>Cœur</td></tr><tr><td>Friend</td><td>Ami</td></tr><tr><td>Friendship</td><td>Amitié</td></tr><tr><td>Kind</td><td>Gentil</td></tr><tr><td>Beautiful</td><td>Beau</td></tr><tr><td>Together</td><td>Ensemble</td></tr><tr><td>Help</td><td>Aider</td></tr><tr><td>Listen</td><td>Écouter</td></tr><tr><td>Understand</td><td>Comprendre</td></tr><tr><td>Goal</td><td>Objectif</td></tr><tr><td>Plan</td><td>Plan</td></tr><tr><td>Improve</td><td>Améliorer</td></tr><tr><td>Achieve</td><td>Atteindre</td></tr><tr><td>Effort</td><td>Effort</td></tr><tr><td>Success</td><td>Réussite</td></tr><tr><td>Failure</td><td>Échec</td></tr><tr><td>Try</td><td>Essayer</td></tr><tr><td>Change</td><td>Changer</td></tr><tr><td>Future</td><td>Avenir</td></tr><tr><td>Open</td><td>Ouvrir</td></tr><tr><td>Close</td><td>Fermer</td></tr><tr><td>Start</td><td>Commencer</td></tr><tr><td>Finish</td><td>Terminer</td></tr><tr><td>Choose</td><td>Choisir</td></tr><tr><td>Need</td><td>Avoir besoin</td></tr><tr><td>Want</td><td>Vouloir</td></tr><tr><td>Speak</td><td>Parler</td></tr><tr><td>Write</td><td>Écrire</td></tr><tr><td>Read</td><td>Lire</td></tr></table></div>
+<div class="grid">
+<div><h3>Vie quotidienne</h3><p><b>Good morning</b> — Bonjour (le matin)<br><b>How are you?</b> — Comment vas-tu ?<br><b>Thank you</b> — Merci<br><b>Please</b> — S’il te plaît<br><b>Excuse me</b> — Excusez-moi<br><b>Tomorrow</b> — Demain<br><b>Appointment</b> — Rendez-vous<br><b>Work</b> — Travail</p></div>
+<div><h3>Santé</h3><p><b>Health</b> — Santé<br><b>Doctor</b> — Médecin<br><b>Medicine</b> — Médicament<br><b>Headache</b> — Mal de tête<br><b>Hospital</b> — Hôpital<br><b>Rest</b> — Repos<br><b>Healthy</b> — En bonne santé<br><b>Appointment</b> — Consultation / rendez-vous</p></div>
+<div><h3>Bonheur, amour et objectifs</h3><p><b>Happiness</b> — Bonheur<br><b>Love</b> — Amour<br><b>Kindness</b> — Gentillesse<br><b>Peace</b> — Paix<br><b>Dream</b> — Rêve<br><b>Goal</b> — Objectif<br><b>Success</b> — Réussite<br><b>Confidence</b> — Confiance en soi</p></div>
+</div>
+<h3>Lettres non prononcées (silent letters)</h3><table><tr><th>Lettre silencieuse</th><th>Exemple</th><th>Explication</th></tr>
+<tr><td>K</td><td>know, knee, knife</td><td>Le K initial est muet devant N.</td></tr><tr><td>W</td><td>write, wrong, wrist</td><td>Le W initial est muet dans ces mots.</td></tr><tr><td>B</td><td>lamb, thumb, debt</td><td>Le B est muet dans ces exemples.</td></tr><tr><td>L</td><td>walk, talk, could</td><td>Le L est muet dans ces mots.</td></tr><tr><td>G</td><td>sign, foreign</td><td>Le G est muet dans ces exemples.</td></tr><tr><td>H</td><td>hour, honest</td><td>Le H initial est muet.</td></tr><tr><td>T</td><td>listen, castle, often</td><td>Le T est souvent muet dans ces mots, selon l’accent.</td></tr><tr><td>P</td><td>psychology, receipt</td><td>Le P est muet dans ces exemples.</td></tr><tr><td>N</td><td>autumn, column</td><td>Le N final est muet.</td></tr><tr><td>C</td><td>muscle</td><td>Le C est muet dans ce mot.</td></tr></table>
+<p class="muted small">La prononciation varie parfois selon l’accent britannique, américain ou d’autres variétés de l’anglais.</p>
+<h3>Conjugaison anglaise : les temps principaux</h3>
+<table><tr><th>Temps</th><th>Structure</th><th>Exemple</th><th>Usage</th></tr>
+<tr><td>Present Simple</td><td>Sujet + base verbale (s à he/she/it)</td><td>She works every day.</td><td>Habitudes et faits.</td></tr>
+<tr><td>Present Continuous</td><td>am/is/are + verbe-ing</td><td>She is working now.</td><td>Action en cours.</td></tr>
+<tr><td>Past Simple</td><td>verbe au passé</td><td>She worked yesterday.</td><td>Action terminée dans le passé.</td></tr>
+<tr><td>Past Continuous</td><td>was/were + verbe-ing</td><td>She was working at 8.</td><td>Action en cours à un moment passé.</td></tr>
+<tr><td>Present Perfect</td><td>have/has + participe passé</td><td>She has finished.</td><td>Passé lié au présent.</td></tr>
+<tr><td>Present Perfect Continuous</td><td>have/has been + verbe-ing</td><td>She has been studying.</td><td>Durée commencée dans le passé.</td></tr>
+<tr><td>Past Perfect</td><td>had + participe passé</td><td>She had left.</td><td>Action antérieure à une autre action passée.</td></tr>
+<tr><td>Future Simple</td><td>will + base verbale</td><td>She will call.</td><td>Prédiction ou décision spontanée.</td></tr>
+<tr><td>Going to</td><td>am/is/are going to + verbe</td><td>She is going to travel.</td><td>Projet ou intention.</td></tr>
+<tr><td>Future Continuous</td><td>will be + verbe-ing</td><td>She will be working.</td><td>Action en cours dans le futur.</td></tr>
+<tr><td>Future Perfect</td><td>will have + participe passé</td><td>She will have finished.</td><td>Action achevée avant un moment futur.</td></tr></table>
+<p><b>Exemple avec le verbe “to work” :</b> I work (je travaille) ; I am working (je suis en train de travailler) ; I worked (j’ai travaillé) ; I have worked (j’ai travaillé / j’ai de l’expérience) ; I will work (je travaillerai).</p>
+</div></section>
+
+<section class="panel" id="practice">
+<div class="card"><h2>Exercices quotidiens — Comptabilité et audit</h2><p id="practiceDate"></p><p class="muted">Chaque série contient 16 questions. Les exercices sont différents selon la date. Validez chaque série à 100 % pour débloquer la suivante.</p>
+<div id="accExerciseArea"></div>
+</div>
+<div class="card"><h2>Exercices quotidiens — Anglais</h2><p class="muted">Prononcez les mots avec le bouton audio, puis entraînez-vous. La reconnaissance vocale peut ne pas être disponible sur tous les appareils.</p><div id="engExerciseArea"></div></div>
+</section>
+
+<section class="panel" id="islam">
+<div class="card"><h2>Islam — Adhkâr et suivi quotidien</h2><p>Les horaires ci-dessous sont déjà configurés pour Djibouti Ville selon les heures que vous avez fournies. Vous n’avez rien à saisir.</p>
+<div class="prayer-panel"><div class="prayer-head"><div><span class="muted">PROCHAINE PRIÈRE · DJIBOUTI VILLE</span><h3 id="nextPrayerName">Calcul en cours…</h3><div id="prayerCountdown" class="prayer-clock">--:--:--</div><span class="muted">Temps restant</span></div></div><div class="prayer-list" id="prayerTimesList"><div class="prayer-time"><b>Fajr</b><span>05:08</span></div><div class="prayer-time"><b>Dhuhr</b><span>12:08</span></div><div class="prayer-time"><b>Asr</b><span>15:24</span></div><div class="prayer-time"><b>Maghrib</b><span>17:52</span></div><div class="prayer-time"><b>Isha</b><span>19:02</span></div></div><p class="muted small">Horaires fixes fournis par vous. Ils ne s’actualisent pas automatiquement selon les saisons ; adaptez-les si les horaires de votre mosquée changent.</p></div>
+</div>
+<div class="grid">
+<div class="card counter"><h3>Astaghfirullah</h3><p class="muted">Objectif indicatif : 300 par séance, 5 séances (1500 par jour si vous choisissez cette organisation).</p><div class="dhikr-count" id="istCount">0 / 300</div><button class="btn" onclick="addDhikr('ist',300)">+1 Astaghfirullah</button><button class="btn secondary" onclick="resetDhikr('ist')">Réinitialiser la séance</button></div>
+<div class="card counter"><h3>Alhamdulillah</h3><p class="muted">Objectif : 100 par prière, soit 500 par jour.</p><div class="dhikr-count" id="hamCount">0 / 100</div><button class="btn" onclick="addDhikr('ham',100)">+1 Alhamdulillah</button><button class="btn secondary" onclick="resetDhikr('ham')">Réinitialiser la séance</button></div>
+<div class="card counter"><h3>Allahu Akbar</h3><p class="muted">Objectif : 33 par prière.</p><div class="dhikr-count" id="akCount">0 / 33</div><button class="btn" onclick="addDhikr('ak',33)">+1 Allahu Akbar</button><button class="btn secondary" onclick="resetDhikr('ak')">Réinitialiser la séance</button></div>
+</div>
+<div class="card"><h2>Adhkâr après la prière</h2><p class="muted">Lisez le texte, puis cochez la validation. Les formulations et nombres peuvent varier selon les enseignements authentiques et les écoles ; vérifiez auprès d’une personne de science de confiance.</p>
+<div id="adhkarText"><p><b>1. Demander pardon :</b> أَسْتَغْفِرُ اللهَ (Astaghfirullah) — Je demande pardon à Allah. Il est rapporté de répéter cette formule trois fois après la prière obligatoire.</p>
+<p><b>2. Invocation :</b> اللَّهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ تَبَارَكْتَ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ</p><p>« Allahumma anta as-salam wa minka as-salam, tabarakta ya dhal-jalali wal-ikram. »</p>
+<p><b>3. Tasbih :</b> SubhanAllah (Gloire à Allah), Alhamdulillah (Louange à Allah), Allahu Akbar (Allah est le plus grand). Une pratique courante après les prières consiste à les réciter 33 fois chacun, puis à compléter par la formule rapportée dans les recueils authentiques.</p>
+<p><b>4. Ayat al-Kursi :</b> آية الكرسي — récitation de la sourate Al-Baqara, verset 255.</p>
+<p><b>5. Sourates protectrices :</b> Al-Ikhlas, Al-Falaq et An-Nas. Leur répétition après les prières est rapportée dans les textes, avec des détails particuliers pour Fajr et Maghrib.</p></div>
+<button class="btn green" id="adhkarDone" onclick="markAdhkar()">J’ai lu les adhkâr</button><span id="adhkarState" class="result"></span></div>
+<div class="card"><h2>Lecture du Coran</h2><p>Avez-vous lu le Coran aujourd’hui ?</p><button class="btn green" onclick="quranAnswer(true)">Oui, j’ai lu</button> <button class="btn red" onclick="quranAnswer(false)">Non, pas encore</button><p id="quranMessage" class="result"></p><p class="muted small">Si vous répondez « Oui », le suivi du jour est validé. Le jour suivant est suivi séparément. Une réponse « Non » ne bloque pas votre apprentissage général : elle indique simplement que l’objectif de lecture n’est pas encore accompli.</p></div>
+<div class="card"><h2>Rappel important</h2><p>Les compteurs sont des outils personnels de suivi, pas une obligation religieuse. Ne considérez pas les nombres proposés comme une règle religieuse universelle. La régularité, la sincérité et la compréhension comptent.</p></div>
+</section>
+
+<section class="panel" id="history">
+<div class="card"><h2>Historique hebdomadaire</h2><p>La semaine de suivi va du samedi au vendredi. Les résultats sont archivés par semaine ; utilisez la recherche pour retrouver une période.</p><label>Rechercher une semaine (ex. : Semaine 1 ou 2026-12-19)</label><input id="historySearch" placeholder="Écrire Semaine 1, Semaine 2 ou une date…" oninput="renderHistory()"><div id="historyList"></div></div>
+</section>
+</div>
+<footer>Programme personnel d’apprentissage — données conservées dans le stockage local de votre navigateur.</footer>
+<script>
+const $=id=>document.getElementById(id);
+const today=new Date(); const iso=d=>{let x=new Date(d.getTime()-d.getTimezoneOffset()*60000);return x.toISOString().slice(0,10)};
+const dateKey=iso(today);
+const storeKey='learningProgramV1';
+let db=JSON.parse(localStorage.getItem(storeKey)||'{}');
+function save(){localStorage.setItem(storeKey,JSON.stringify(db));updateDashboard()}
+function dayData(){db.days=db.days||{};db.days[dateKey]=db.days[dateKey]||{acc:{},eng:{},islam:{}};return db.days[dateKey]}
+function weekStart(d){let x=new Date(d);let day=x.getDay();let back=(day+1)%7;x.setDate(x.getDate()-back);return iso(x)}
+function weekNumber(){let start=weekStart(today);let first=new Date(today.getFullYear(),0,1);let diff=Math.floor((new Date(start)-first)/86400000);return Math.floor(diff/7)+1}
+$('todayLabel').textContent=today.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+$('weekLabel').textContent='Semaine '+weekNumber()+' · samedi au vendredi';
+$('practiceDate').textContent='Date : '+today.toLocaleDateString('fr-FR');
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));b.classList.add('active');$(''+b.dataset.tab).classList.add('active');if(b.dataset.tab==='history')renderHistory()});
+const accWords=[['Actif','Assets'],['Passif','Liabilities'],['Capitaux propres','Equity'],['Bilan','Balance sheet'],['Compte de résultat','Income statement'],['Produits','Revenue'],['Charges','Expenses'],['Bénéfice','Profit'],['Perte','Loss'],['Trésorerie','Cash'],['Relevé bancaire','Bank statement'],['Créance client','Accounts receivable'],['Dette fournisseur','Accounts payable'],['Stock','Inventory'],['Amortissement','Depreciation'],['Facture','Invoice'],['Débit','Debit'],['Crédit','Credit'],['Grand livre','General ledger'],['Rapprochement bancaire','Bank reconciliation'],['Audit financier','Financial audit'],['Contrôle interne','Internal control'],['Élément probant','Audit evidence'],['Risque d’audit','Audit risk']];
+const engWords=[['Happiness','Bonheur'],['Health','Santé'],['Love','Amour'],['Goal','Objectif'],['Success','Réussite'],['Kindness','Gentillesse'],['Peace','Paix'],['Doctor','Médecin'],['Medicine','Médicament'],['Appointment','Rendez-vous'],['Tomorrow','Demain'],['Work','Travail'],['Family','Famille'],['Friendship','Amitié'],['Confidence','Confiance'],['Dream','Rêve'],['Careful','Prudent'],['Healthy','En bonne santé'],['Journey','Voyage'],['Advice','Conseil'],['Hope','Espoir'],['Smile','Sourire'],['Improve','Améliorer'],['Learn','Apprendre'],['Morning','Matin'],['Evening','Soir'],['Night','Nuit'],['Today','Aujourd’hui'],['Yesterday','Hier'],['Week','Semaine'],['Month','Mois'],['Year','Année'],['Always','Toujours'],['Sometimes','Parfois'],['Water','Eau'],['Food','Nourriture'],['Breakfast','Petit-déjeuner'],['Lunch','Déjeuner'],['Dinner','Dîner'],['Bread','Pain'],['Rice','Riz'],['Fruit','Fruit'],['Vegetables','Légumes'],['Thirsty','Assoiffé'],['Family','Famille'],['Father','Père'],['Mother','Mère'],['Brother','Frère'],['Sister','Sœur'],['Husband','Mari'],['Wife','Épouse'],['Child','Enfant'],['Neighbor','Voisin'],['Guest','Invité'],['House','Maison'],['Room','Chambre'],['Kitchen','Cuisine'],['Door','Porte'],['Window','Fenêtre'],['Street','Rue'],['City','Ville'],['Market','Marché'],['Shop','Magasin'],['School','École'],['Book','Livre'],['Pen','Stylo'],['Paper','Papier'],['Lesson','Leçon'],['Teacher','Enseignant'],['Student','Étudiant'],['Question','Question'],['Answer','Réponse'],['Knowledge','Connaissance'],['Practice','Pratique'],['Job','Emploi'],['Office','Bureau'],['Meeting','Réunion'],['Company','Entreprise'],['Manager','Responsable'],['Employee','Employé'],['Salary','Salaire'],['Invoice','Facture'],['Receipt','Reçu'],['Customer','Client'],['Money','Argent'],['Price','Prix'],['Cost','Coût'],['Payment','Paiement'],['Savings','Économies'],['Bank','Banque'],['Account','Compte'],['Cash','Espèces'],['Debt','Dette'],['Profit','Bénéfice'],['Pain','Douleur'],['Fever','Fièvre'],['Cough','Toux'],['Medicine','Médicament'],['Nurse','Infirmier'],['Patient','Patient'],['Healthy','En bonne santé'],['Tired','Fatigué'],['Strong','Fort'],['Sleep','Dormir'],['Happy','Heureux'],['Sad','Triste'],['Angry','En colère'],['Afraid','Effrayé'],['Peaceful','Paisible'],['Grateful','Reconnaissant'],['Respect','Respect'],['Trust','Confiance'],['Courage','Courage'],['Patience','Patience'],['Love','Amour'],['Heart','Cœur'],['Friend','Ami'],['Friendship','Amitié'],['Kind','Gentil'],['Beautiful','Beau'],['Together','Ensemble'],['Help','Aider'],['Listen','Écouter'],['Understand','Comprendre'],['Goal','Objectif'],['Plan','Plan'],['Improve','Améliorer'],['Achieve','Atteindre'],['Effort','Effort'],['Success','Réussite'],['Failure','Échec'],['Try','Essayer'],['Change','Changer'],['Future','Avenir'],['Open','Ouvrir'],['Close','Fermer'],['Start','Commencer'],['Finish','Terminer'],['Choose','Choisir'],['Need','Avoir besoin'],['Want','Vouloir'],['Speak','Parler'],['Write','Écrire'],['Read','Lire']];
+const sentences=['The accountant checks the bank statement.','The company made a profit this year.','I am learning English every day.','Good health is important for happiness.','The auditor reviews the financial records.','She is working on her goals.','We visited the doctor yesterday.','They will prepare the financial report.','Please send me the invoice tomorrow.','He has completed the exercise.','The company pays its suppliers.','I want to improve my pronunciation.'];
+const conjugations=[['She ___ (work) every day.','works'],['They ___ (study) now.','are studying'],['I ___ (visit) him yesterday.','visited'],['He ___ (finish) his work already.','has finished'],['We ___ (travel) next week.','will travel'],['I ___ (read) when you called.','was reading'],['She ___ (live) here since 2020.','has lived'],['By Friday, they ___ (complete) it.','will have completed'],['Look! It ___ (rain).','is raining'],['He ___ (not like) coffee.','does not like']];
+function rotate(arr,seed,n){let off=(seed*7)%arr.length;return Array.from({length:n},(_,i)=>arr[(off+i)%arr.length])}
+function shuffle(arr,seed){return arr.map((v,i)=>[v,((i*17+seed*13)%97)]).sort((a,b)=>a[1]-b[1]).map(x=>x[0])}
+function renderAcc(){
+let d=dayData(),a=d.acc;let words=rotate(accWords,Math.floor(today/86400000),16);
+let html='';
+const locked2=!a.one,locked3=!a.two;
+html+=exerciseTranslation('acc1','Exercice 1 — Traduire 16 mots (français → anglais)',words.map(x=>[x[0],x[1]]),a.one);
+html+=locked2?'<div class="lock">🔒 Exercice 2 verrouillé : obtenez 100 % à l’exercice 1.</div>':exerciseListen('acc2','Exercice 2 — Écouter puis écrire le mot anglais',words.map(x=>[x[1],x[1]]),a.two);
+html+=locked3?'<div class="lock">🔒 Exercice 3 verrouillé : obtenez 100 % à l’exercice 2.</div>':exerciseSentences('acc3','Exercice 3 — Recopier les phrases en anglais',rotate(sentences,Math.floor(today/86400000),10),a.three);
+$('accExerciseArea').innerHTML=html;
+}
+function exerciseTranslation(id,title,items,done){return `<h3>${title}</h3>${done?'<p class="result correct">✓ Validé à 100 % aujourd’hui.</p>':''}<div id="${id}">${items.map((x,i)=>`<div class="question" data-answer="${esc(x[1])}"><label>${i+1}. ${esc(x[0])}</label><input autocomplete="off" placeholder="Traduction en anglais"></div>`).join('')}</div><button class="btn" onclick="grade('${id}','${id==='acc1'?'acc':'eng'}','${id==='acc1'?'one':'two'}')">Valider</button><span id="${id}result" class="result"></span>`}
+function exerciseListen(id,title,items,done){return `<h3>${title}</h3>${done?'<p class="result correct">✓ Validé à 100 % aujourd’hui.</p>':''}<div id="${id}">${items.map((x,i)=>`<div class="question" data-answer="${esc(x[1])}"><label>${i+1}. <button class="btn secondary" onclick="speak('${escJs(x[0])}')">🔊 Écouter</button></label><input autocomplete="off" placeholder="Écrivez le mot entendu"></div>`).join('')}</div><button class="btn" onclick="grade('${id}','acc','two')">Valider</button><span id="${id}result" class="result"></span>`}
+function exerciseSentences(id,title,items,done){return `<h3>${title}</h3>${done?'<p class="result correct">✓ Validé à 100 % aujourd’hui.</p>':''}<div id="${id}">${items.map((x,i)=>`<div class="question" data-answer="${esc(x)}"><label>${i+1}. ${esc(x)}</label><input autocomplete="off" placeholder="Recopiez la phrase exactement"></div>`).join('')}</div><button class="btn" onclick="grade('${id}','acc','three')">Valider</button><span id="${id}result" class="result"></span>`}
+function renderEng(){
+let d=dayData(),e=d.eng,seed=Math.floor(today/86400000),words=rotate(engWords,seed+3,16);
+let html=exerciseListen('eng1','Exercice 1 — Écouter et prononcer 16 mots',words.map(x=>[x[0],x[0]]),e.one);
+html+=e.one?exerciseTranslation('eng2','Exercice 2 — Traduire 16 mots (anglais → français)',words.map(x=>[x[0],x[1]]),e.two):'<div class="lock">🔒 Exercice 2 verrouillé : validez l’exercice 1 à 100 %.</div>';
+html+=e.two?`<h3>Exercice 3 — Conjugaison (10 questions)</h3><div id="eng3">${rotate(conjugations,seed,10).map((x,i)=>`<div class="question" data-answer="${esc(x[1])}"><label>${i+1}. ${esc(x[0])}</label><input placeholder="Écrivez la bonne forme"></div>`).join('')}</div><button class="btn" onclick="grade('eng3','eng','three')">Valider</button><span id="eng3result" class="result"></span>`:'<div class="lock">🔒 Exercice 3 verrouillé : validez l’exercice 2 à 100 %.</div>';
+$('engExerciseArea').innerHTML=html;
+}
+function grade(id,section,field){let box=$(id),qs=[...box.querySelectorAll('.question')],correct=0;qs.forEach(q=>{let inp=q.querySelector('input'),answer=q.dataset.answer.trim().toLowerCase().replace(/[’]/g,"'"),value=inp.value.trim().toLowerCase().replace(/[’]/g,"'").replace(/\s+/g,' ');q.classList.remove('correct','wrong');if(value&&value===answer){q.classList.add('correct');correct++}else q.classList.add('wrong')});let pct=Math.round(correct/qs.length*100);$(id+'result').textContent=`Résultat : ${correct}/${qs.length} — ${pct} %. Les réponses fausses ou vides sont en rouge.`;$(id+'result').style.color=pct===100?'#16834a':'#c8333d';if(pct===100){dayData()[section][field]=true;save();renderAcc();renderEng()}else{dayData()[section][field]=false;save()}}
+let englishVoices=[];
+function loadEnglishVoices(){if(!('speechSynthesis' in window))return;englishVoices=window.speechSynthesis.getVoices().filter(v=>/^en(-|_)/i.test(v.lang||''));}
+if('speechSynthesis' in window){loadEnglishVoices();window.speechSynthesis.onvoiceschanged=loadEnglishVoices;}
+function speak(text){
+  if(!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance==='undefined'){
+    alert('La lecture audio n’est pas disponible dans ce navigateur. Ouvrez ce programme avec Google Chrome.');return;
+  }
+  const synth=window.speechSynthesis;
+  const utterance=new SpeechSynthesisUtterance(String(text));
+  utterance.lang='en-US';utterance.rate=0.85;utterance.pitch=1;
+  loadEnglishVoices();
+  const voice=englishVoices.find(v=>/^en-US$/i.test(v.lang)) || englishVoices.find(v=>/^en/i.test(v.lang));
+  if(voice)utterance.voice=voice;
+  utterance.onerror=function(){alert('La voix anglaise ne démarre pas. Vérifiez le volume et les voix de synthèse vocale de votre téléphone, puis réessayez dans Chrome.');};
+  synth.cancel();
+  synth.resume();
+  // Petit délai utile sur certains téléphones Android après l’annulation d’une lecture.
+  window.setTimeout(()=>{synth.speak(utterance);},120);
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function escJs(s){return String(s).replace(/\\/g,'\\\\').replace(/'/g,"\\'")}
+function updateDashboard(){let d=dayData();let acc=[d.acc.one,d.acc.two,d.acc.three].filter(Boolean).length,eng=[d.eng.one,d.eng.two,d.eng.three].filter(Boolean).length;let a=Math.round(acc/3*100),e=Math.round(eng/3*100),all=Math.round((acc+eng)/6*100);$('accPct').textContent=a+' %';$('accBar').style.width=a+'%';$('engPct').textContent=e+' %';$('engBar').style.width=e+'%';$('dailyPct').textContent=all+' %';$('dailyBar').style.width=all+'%';$('quranStatus').textContent=d.islam.quran===true?'Lu aujourd’hui':d.islam.quran===false?'Pas encore':'À faire';}
+function islamData(){let d=dayData();d.islam.dhikr=d.islam.dhikr||{ist:0,ham:0,ak:0};return d.islam}
+function refreshIslam(){let x=islamData();$('istCount').textContent=x.dhikr.ist+' / 300';$('hamCount').textContent=x.dhikr.ham+' / 100';$('akCount').textContent=x.dhikr.ak+' / 33';$('adhkarState').textContent=x.adhkar?' — Validé ✓':'';$('quranMessage').textContent=x.quran===true?'Bravo, lecture du Coran validée pour aujourd’hui.':x.quran===false?'Vous pourrez mettre à jour votre suivi après votre lecture.':''}
+function addDhikr(k,max){let x=islamData();if(x.dhikr[k]>=max){alert('Objectif de cette séance atteint.');return}x.dhikr[k]++;save();refreshIslam();if(x.dhikr[k]===max)alert('Félicitations ! Objectif de la séance atteint.')}
+function resetDhikr(k){if(confirm('Réinitialiser ce compteur de séance ?')){islamData().dhikr[k]=0;save();refreshIslam()}}
+function markAdhkar(){islamData().adhkar=true;save();refreshIslam()}
+function quranAnswer(v){islamData().quran=v;save();refreshIslam()}
+const DJIBOUTI_PRAYERS=[['Fajr','05:08'],['Dhuhr','12:08'],['Asr','15:24'],['Maghrib','17:52'],['Isha','19:02']];
+function djiboutiNowParts(){let parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Djibouti',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(new Date());let o={};parts.forEach(p=>o[p.type]=p.value);return o}
+function djiboutiTimestamp(dateStr,hhmm){return new Date(dateStr+'T'+hhmm+':00+03:00')}
+function updatePrayerCountdown(){let now=new Date(),p=djiboutiNowParts(),todayKey=p.year+'-'+p.month+'-'+p.day;let candidates=DJIBOUTI_PRAYERS.map(([name,time])=>({name,time,at:djiboutiTimestamp(todayKey,time)}));let next=candidates.find(x=>x.at>now);if(!next){let d=new Date(Date.UTC(+p.year,+p.month-1,+p.day+1));let tomorrow=d.toISOString().slice(0,10);next={name:'Fajr',time:'05:08',at:djiboutiTimestamp(tomorrow,'05:08')}}let seconds=Math.max(0,Math.floor((next.at-now)/1000)),hh=String(Math.floor(seconds/3600)).padStart(2,'0'),mm=String(Math.floor(seconds%3600/60)).padStart(2,'0'),ss=String(seconds%60).padStart(2,'0');['prayerCountdown','dashPrayerCountdown'].forEach(id=>{let el=$(id);if(el)el.textContent=hh+':'+mm+':'+ss});['nextPrayerName','dashNextPrayerName'].forEach(id=>{let el=$(id);if(el)el.textContent=next.name+' · '+next.time});document.querySelectorAll('.prayer-time').forEach(el=>{let name=el.querySelector('b')?.textContent;el.classList.toggle('active',name===next.name)});}
+function showNextPrayer(){updatePrayerCountdown();}
+
+function renderHistory(){let q=($('historySearch').value||'').toLowerCase(),days=db.days||{},groups={};Object.keys(days).sort().forEach(date=>{let ws=weekStart(new Date(date+'T12:00:00'));(groups[ws]||(groups[ws]=[])).push([date,days[date]])});let html='';Object.entries(groups).forEach(([ws,items],i)=>{let label='Semaine '+(i+1);if(!(label.toLowerCase().includes(q)||ws.includes(q)||items.some(x=>x[0].includes(q))))return;let score=items.reduce((s,[date,d])=>s+[d.acc.one,d.acc.two,d.acc.three,d.eng.one,d.eng.two,d.eng.three].filter(Boolean).length,0);html+=`<div class="question"><b>${label}</b> — début ${ws} — ${score}/${items.length*6} validations<br><span class="muted small">${items.map(x=>x[0]).join(' · ')}</span></div>`});$('historyList').innerHTML=html||'<p class="muted">Aucun résultat pour cette recherche.</p>'}
+renderAcc();renderEng();refreshIslam();updateDashboard();showNextPrayer();setInterval(updatePrayerCountdown,1000);
+</script>
+</body></html>
